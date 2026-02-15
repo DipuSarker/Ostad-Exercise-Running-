@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container m-5">
+        <a href="{% url 'sudent_create' %}" class="btn btn-sm btn-success">Create Student</a>
+        {% for student in students %}
+
+        <div class="d-flex flex-wrap justify-content-center">
+            <div class="card m-5" style="width: 18rem;">
+                <img src="..." class="card-img-top" alt="No Img">
+                <div class="card-body">
+                    <h5 class="card-title">Name : {{ student.name }}</h5>
+                    <p class="card-text">Email : {{ student.email }}</p>
+                    <p class="card-text">Age : {{ student.age }}</p>
+                    <a href="{% url 'update_student' id=student.id %}" class="btn btn-primary">Update</a>
+                    <a href="{% url 'delete_student' id=student.id %}" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock content %}
+
